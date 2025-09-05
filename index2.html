@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给鑫的一封信</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "SimSun", "宋体", serif;
+            background-color: #fff0f5;
+            background-image: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="%23ffc0cb" opacity="0.6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23ffb6c1" opacity="0.4"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="%23ffd1dc" opacity="0.5"><circle cx="12" cy="12" r="10"/></svg>');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            /* 新增：平滑滚动 */
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            /* 新增：动画过渡 */
+            transition: all 0.5s ease;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            /* 新增：标题动画 */
+            animation: fadeInDown 1s ease;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .question {
+            font-size: 24px;
+            margin: 20px 0;
+            /* 新增：问题淡入动画 */
+            animation: fadeIn 1s ease 0.3s both;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            /* 新增：选项区域动画 */
+            animation: fadeIn 1s ease 0.6s both;
+        }
+        .btn {
+            padding: 12px 24px;
+            font-size: 18px;
+            border: 2px solid #ff69b4;
+            background-color: white;
+            color: #ff69b4;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: "SimSun", "宋体", serif;
+            /* 新增：按钮悬浮动画 */
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn:hover {
+            background-color: #ff69b4;
+            color: white;
+            transform: scale(1.05);
+        }
+        .letter {
+            text-align: left;
+            font-size: 18px;
+            line-height: 1.8;
+            white-space: pre-line;
+            /* 新增：信件淡入动画 */
+            animation: fadeIn 1s ease 0.3s both;
+        }
+        .hidden {
+            display: none;
+        }
+        /* 新增：弹窗样式 */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            animation: popupIn 0.3s ease;
+        }
+        @keyframes popupIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        .popup-btn {
+            margin-top: 15px;
+            padding: 8px 16px;
+            border: 1px solid #ff69b4;
+            background-color: #ff69b4;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面 1 -->
+    <div id="page1" class="container">
+        <h1>特别的互动信</h1>
+        <div class="question">你是吗？鑫！</div>
+        <div class="options">
+            <button class="btn" id="btnYes1" onclick="showPopup('确认要承认是鑫吗？', 'goToPage2()')">是</button>
+            <button class="btn" id="btnNo1" onclick="swapButtons('btnYes1', 'btnNo1'); showRandomMsg()">不是</button>
+        </div>
+    </div>
+
+    <!-- 页面 2 -->
+    <div id="page2" class="container hidden">
+        <h1>信件入口</h1>
+        <div class="question">这里有你的一封信，要打开它嘛？</div>
+        <div class="options">
+            <button class="btn" id="btnOpen" onclick="showPopup('确定要打开这封充满心意的信吗？', 'goToPage3()')">开</button>
+            <button class="btn" id="btnNotOpen" onclick="swapButtons('btnOpen', 'btnNotOpen'); showRandomMsg()">不开</button>
+        </div>
+    </div>
+
+    <!-- 页面 3 -->
+    <div id="page3" class="container hidden">
+        <h1>致鑫的信</h1>
+        <div class="letter">
+致鑫：
+
+展信安。
+
+写下这封信的时候，心里满是这六年来我们一同走过的点点滴滴。那些一起笑过、闹过、甚至偶尔争执过的日子，如今都成了我最珍贵的回忆。转眼间，我们就要各自奔赴新的旅程，去往不同的城市，开始陌生又充满期待的大学生活。
+
+我知道，我们之间的距离会越来越远，但请你记得，这份距离从不会改变我们之间那些真实而深厚的情谊。你总是不懂得好好照顾自己，身体素质差，却还总不爱吃药。现在你要去军训，一定会很辛苦，天气热、训练强度大，一定要多喝水，注意防晒，如果感觉不舒服千万不要硬撑，及时休息、及时就医。你的健康比什么都重要。
+
+大学生活或许会有不顺心的时候，会迷茫、会孤独、会遇到挫折。但请你记得，我永远在这里。只要你需要，随时都可以来找我——哪怕只是想说说话，或者发一句"我好烦"。当然，如果你不愿开口，也没关系，但我希望你知道，你从来都不是一个人。
+
+最后，我想对你说：谢谢你出现在我的生命里，这六年，因为你而格外明亮。即使今后我们不能常常见面，即使我们走向不同的方向，你永远是我最重要的人之一。我会一直站在你身后，默默支持你、祝福你。
+
+愿你一切安好，愿你被这世界温柔以待。
+
+永远是你的朋友
+2025年9月6日
+        </div>
+        <div class="options" style="margin-top: 40px;">
+            <button class="btn" onclick="playMusic()">播放祝福音乐</button>
+            <button class="btn" onclick="showPopup('希望你能感受到这份心意～', '')">再读一遍</button>
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div id="popup" class="popup hidden">
+        <div id="popupMsg"></div>
+        <button class="popup-btn" id="popupConfirm">确认</button>
+        <button class="popup-btn" id="popupCancel">取消</button>
+    </div>
+    <div id="overlay" class="overlay"></div>
+
+    <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto"></audio>
+
+    <script>
+        const popup = document.getElementById('popup');
+        const popupMsg = document.getElementById('popupMsg');
+        const popupConfirm = document.getElementById('popupConfirm');
+        const popupCancel = document.getElementById('popupCancel');
+        const overlay = document.getElementById('overlay');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // 显示弹窗
+        function showPopup(msg, confirmAction) {
+            popupMsg.innerText = msg;
+            popup.classList.remove('hidden');
+            overlay.style.display = 'block';
+
+            let confirmFn = null;
+            if (confirmAction) {
+                confirmFn = function() {
+                    eval(confirmAction);
+                    hidePopup();
+                };
+            }
+
+            popupConfirm.onclick = confirmFn || hidePopup;
+            popupCancel.onclick = hidePopup;
+        }
+
+        // 隐藏弹窗
+        function hidePopup() {
+            popup.classList.add('hidden');
+            overlay.style.display = 'none';
+        }
+
+        // 跳转到页面2
+        function goToPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        // 跳转到页面3
+        function goToPage3() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+        }
+        
+        // 交换两个按钮的位置
+        function swapButtons(id1, id2) {
+            const btn1 = document.getElementById(id1);
+            const btn2 = document.getElementById(id2);
+            
+            const tempDiv = document.createElement('div');
+            const parent = btn1.parentNode;
+            const nextSibling = btn1.nextSibling;
+
+            parent.insertBefore(tempDiv, btn1);
+            parent.insertBefore(btn1, btn2);
+            parent.insertBefore(btn2, tempDiv);
+            parent.removeChild(tempDiv);
+        }
+
+        // 显示随机消息
+        function showRandomMsg() {
+            const msgs = [
+                "再想想～",
+                "真的不是吗？",
+                "别犹豫啦～",
+                "再给你一次机会～"
+            ];
+            const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
+            alert(randomMsg);
+        }
+
+        // 播放音乐
+        function playMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+            } else {
+                bgMusic.pause();
+            }
+        }
+    </script>
+
+</body>
+</html>
